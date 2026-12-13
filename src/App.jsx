@@ -1,174 +1,162 @@
-import React from 'react';
+import React, { useMemo, useState } from 'react';
+import projects from './data/projects.json';
+import { profile } from './data/site.js';
+import ProjectCard from './components/ProjectCard.jsx';
 
-// 프로젝트 데이터 구성 (음악 갤러리를 빼고 원래대로 돌려놓았습니다)
-const projects = [
-  {
-    id: 1,
-    name: "선거 현수막 진단",
-    url: "https://bannerscan.yeonseohwang.xyz",
-    image: "/images/banner_icon.png" // public/images 폴더에 아이콘을 넣어주세요
-  },
-  {
-    id: 2,
-    name: "고령자 연하밥상",
-    url: "https://elderfoodsafety.yeonseohwang.xyz",
-    image: "/images/food_icon.png"
-  },
-  {
-    id: 3,
-    name: "유니브 브릿지",
-    url: "https://univ-bridge.yeonseohwang.xyz/",
-    image: "/images/univbridge_icon.png"
-  },
-  // 추가 프로젝트가 있다면 여기에 추가
+const SORTS = [
+  { value: 'recommended', label: '추천순' },
+  { value: 'latest', label: '최신순' },
+  { value: 'name', label: '이름순' },
 ];
 
-function App() {
+function SearchIcon() {
   return (
-    <div style={styles.container}>
-      {/* 🎵 우측 상단 고정 음악 갤러리 버튼 추가 */}
-      <a 
-        href="https://gallery.yeonseohwang.xyz" 
-        style={styles.topMusicBtn}
-        className="top-music-btn"
-        title="음악 갤러리 이동"
-      >
-        🎵
-      </a>
-
-      {/* 중앙 프로젝트 카드 */}
-      <div style={styles.cardWrapper}>
-        {projects.map((project) => (
-          <a
-            key={project.id}
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={styles.projectLink}
-            className="project-item"
-          >
-            <div className="project-content" style={styles.projectContent}>
-              <span style={styles.projectName}>{project.name}</span>
-              <div style={styles.imageContainer}>
-                {project.image ? (
-                  <img src={project.image} alt={project.name} style={styles.icon} />
-                ) : (
-                  <div style={styles.placeholderIcon} />
-                )}
-              </div>
-            </div>
-          </a>
-        ))}
-      </div>
-
-      {/* Hover 효과 및 모바일 반응형을 위한 인라인 스타일 */}
-      <style>{`
-        .project-item {
-          display: block;
-          text-decoration: none;
-          color: black;
-          transition: all 0.2s ease;
-          border-bottom: 1px solid #eee;
-        }
-        .project-item:hover, .project-item:active {
-          background-color: #1a1a1a !important;
-          color: white !important;
-        }
-        .project-item:hover span {
-          color: white !important;
-        }
-        
-        /* 상단 음악 버튼 호버 효과 */
-        .top-music-btn {
-          transition: all 0.25s ease;
-        }
-        .top-music-btn:hover {
-          background-color: rgba(0, 0, 0, 0.08) !important;
-          transform: scale(1.05);
-        }
-        .top-music-btn:active {
-          transform: scale(0.95);
-        }
-
-        /* 모바일 화면 배치를 위한 미디어 쿼리 */
-        @media (max-width: 768px) {
-          .top-music-btn {
-            top: 20px !important;
-            right: 20px !important;
-            width: 44px !important;
-            height: 44px !important;
-            font-size: 18px !important;
-          }
-        }
-      `}</style>
-    </div>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2" />
+      <path d="M20 20l-3.5-3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+    </svg>
   );
 }
 
-const styles = {
-  container: {
-    display: 'flex',
-    justifyContent: 'center',
-    alignItems: 'center',
-    minHeight: '100vh',
-    backgroundColor: '#f5f5f5',
-    padding: '20px',
-    fontFamily: "'Noto Sans KR', sans-serif",
-    position: 'relative', // 우측 상단 버튼 배치를 위해 추가
-  },
-  // 💡 우측 상단 음악 버튼 스타일 정의
-  topMusicBtn: {
-    position: 'absolute',
-    top: '32px',
-    right: '32px',
-    width: '50px',
-    height: '50px',
-    borderRadius: '50%',
-    backgroundColor: 'white',
-    boxShadow: '0 2px 10px rgba(0,0,0,0.08)',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    fontSize: '20px',
-    textDecoration: 'none',
-    cursor: 'pointer',
-    zIndex: 10,
-  },
-  cardWrapper: {
-    width: '100%',
-    maxWidth: '500px',
-    backgroundColor: 'white',
-    borderRadius: '12px',
-    overflow: 'hidden',
-    boxShadow: '0 4px 20px rgba(0,0,0,0.08)',
-  },
-  projectContent: {
-    display: 'flex',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    padding: '24px 30px',
-    cursor: 'pointer',
-  },
-  projectName: {
-    fontSize: '22px',
-    fontWeight: '800',
-  },
-  imageContainer: {
-    width: '60px',
-    height: '60px',
-  },
-  icon: {
-    width: '100%',
-    height: '100%',
-    objectFit: 'contain',
-    borderRadius: '8px',
-  },
-  placeholderIcon: {
-    width: '100%',
-    height: '100%',
-    backgroundColor: '#e0e0e0',
-    borderRadius: '8px',
-  }
-};
+function FilterIcon() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M4 7h10M18 7h2M4 17h4M12 17h8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="16" cy="7" r="2" stroke="currentColor" strokeWidth="2" />
+      <circle cx="10" cy="17" r="2" stroke="currentColor" strokeWidth="2" />
+    </svg>
+  );
+}
 
-export default App;
+export default function App() {
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('전체');
+  const [sort, setSort] = useState('recommended');
+  const [showFilters, setShowFilters] = useState(true);
+
+  const categories = useMemo(
+    () => ['전체', ...Array.from(new Set(projects.map((p) => p.category).filter(Boolean)))],
+    []
+  );
+
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    let list = projects.filter((p) => {
+      if (category !== '전체' && p.category !== category) return false;
+      if (!q) return true;
+      const haystack = [p.title, p.description, p.category, ...(p.tags || [])]
+        .join(' ')
+        .toLowerCase();
+      return haystack.includes(q);
+    });
+    if (sort === 'name') list = [...list].sort((a, b) => a.title.localeCompare(b.title, 'ko'));
+    if (sort === 'latest') {
+      // 작업 연도가 최근인 순서, 연도가 같으면 아카이브에 나중에 추가한 순서
+      list = [...list].sort(
+        (a, b) => (b.year || 0) - (a.year || 0) || String(b.addedAt || '').localeCompare(String(a.addedAt || ''))
+      );
+    }
+    return list;
+  }, [query, category, sort]);
+
+  return (
+    <div className="page">
+      <header className="topbar">
+        <div className="topbar-inner">
+          <a className="logo" href="/">
+            {profile.name.split(' ')[0]}
+            <span>.</span>
+          </a>
+          <nav className="nav">
+            <a className="nav-link active" href="/">작업물</a>
+          </nav>
+          <div className="topbar-right">
+            <span className="count-pill">
+              {projects.length} {projects.length === 1 ? 'Project' : 'Projects'}
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <section className="toolbar">
+        <div className="toolbar-inner">
+          <button
+            type="button"
+            className={`btn-ghost ${showFilters ? 'on' : ''}`}
+            onClick={() => setShowFilters((v) => !v)}
+            aria-expanded={showFilters}
+          >
+            <FilterIcon /> 필터
+          </button>
+
+          <label className="search">
+            <SearchIcon />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="작업물, 키워드 검색"
+              aria-label="작업물 검색"
+            />
+            {query && (
+              <button type="button" className="search-clear" onClick={() => setQuery('')} aria-label="검색어 지우기">
+                ✕
+              </button>
+            )}
+          </label>
+
+          <label className="sort">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </svg>
+            <select value={sort} onChange={(e) => setSort(e.target.value)} aria-label="정렬">
+              {SORTS.map((s) => (
+                <option key={s.value} value={s.value}>{s.label}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        {showFilters && (
+          <div className="chips">
+            {categories.map((c) => (
+              <button
+                key={c}
+                type="button"
+                className={`chip ${category === c ? 'active' : ''}`}
+                onClick={() => setCategory(c)}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+        )}
+      </section>
+
+      <main className="grid-wrap">
+        {visible.length > 0 ? (
+          <div className="grid">
+            {visible.map((p) => (
+              <ProjectCard key={p.id} project={p} />
+            ))}
+          </div>
+        ) : (
+          <div className="empty">
+            <p>‘{query}’에 해당하는 작업물이 없습니다.</p>
+            <button type="button" className="btn-ghost" onClick={() => { setQuery(''); setCategory('전체'); }}>
+              전체 보기
+            </button>
+          </div>
+        )}
+      </main>
+
+      <footer className="footer">
+        <div className="footer-inner">
+          <span>© {new Date().getFullYear()} {profile.name}</span>
+          <span className="footer-sep" />
+          <span>Design Archive</span>
+        </div>
+      </footer>
+    </div>
+  );
+}

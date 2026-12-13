@@ -1,0 +1,9 @@
+node_modules
+dist
+.DS_Store
+.netlify
+
+# 비밀값(관리자 계정, API 키, 토큰)이 들어 있으니 절대 커밋하지 않음
+.env
+.env.*
+!.env.example

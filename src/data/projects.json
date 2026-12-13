@@ -1,0 +1,23 @@
+[
+  {
+    "id": "masil",
+    "title": "마실 MASIL",
+    "url": "https://masil.yeonseohwang.xyz/",
+    "thumbnail": "/images/projects/masil-hero.jpg",
+    "thumbBg": "#efefef",
+    "fit": "cover",
+    "category": "UX/UI",
+    "tags": [
+      "모바일 앱",
+      "Mobile App",
+      "AI 챗봇",
+      "마실 친구",
+      "장소 발견",
+      "취미 모임",
+      "외출"
+    ],
+    "description": "사람을 잇다. 관계를 맺다. · Mobile App",
+    "year": 2026,
+    "addedAt": "2026-12-13"
+  }
+]
