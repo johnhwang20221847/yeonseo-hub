@@ -15,8 +15,20 @@
   to = "/admin.html"
   status = 200
 
+# 관리자 페이지: 검색 노출·캐시 금지, 다른 사이트 안에 끼워 넣기 금지(클릭재킹 방지),
+# 이 사이트·글꼴 CDN 밖의 스크립트 실행과 외부 연결 차단(CSP)
 [[headers]]
   for = "/admin*"
   [headers.values]
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "no-store"
+    X-Frame-Options = "DENY"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: blob: https:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+
+# 모든 페이지 공통 보안 헤더
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"

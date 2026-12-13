@@ -12,7 +12,7 @@ const FITS = [
   { value: 'contain', label: '전체 보이기' },
   { value: 'icon', label: '아이콘 타일' },
 ];
-const MD_MAX = 200_000;
+const MD_MAX = 100_000;
 
 function isHttpUrl(value) {
   try {
@@ -369,7 +369,7 @@ function Composer({ session, onSessionEnd }) {
               placeholder={'# 서비스 이름\n\n어떤 서비스인지, 누구를 위한 것인지, 핵심 기능, 작업 연도, 맡은 역할 등을 적어 주세요.'}
             />
             <small className={`counter ${mdTooLong ? 'over' : ''}`}>
-              {md.text.length.toLocaleString()}자{mdTooLong ? ` · 20만 자 이하로 줄여 주세요` : ''}
+              {md.text.length.toLocaleString()}자{mdTooLong ? ` · ${MD_MAX.toLocaleString()}자 이하로 줄여 주세요` : ''}
             </small>
           </div>
 

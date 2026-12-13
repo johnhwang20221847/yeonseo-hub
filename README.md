@@ -48,7 +48,7 @@ npm run admin:setup
 둘 중 하나만 하면 됩니다.
 
 1. 터미널에서 `ant auth login` (Claude Console 계정으로 브라우저 로그인, API 키 필요 없음)
-2. 또는 Claude Console에서 API 키를 만들어 `.env.local` 에 `ANTHROPIC_API_KEY=...` 추가
+2. 또는 Claude Console에서 API 키를 만들어 `.env.local` 에 `ANTHROPIC_API_KEY=...` 추가 (배포 사이트용 키와 다른 키를 쓰세요)
 
 > 로컬 관리자 페이지는 **로컬 모드**로 동작합니다. 게시하면 `src/data/projects.json` 과
 > `public/images/projects/` 에 바로 저장되고, 메인 사이트에서 확인한 뒤 GitHub에 커밋·푸시하면 배포됩니다.
@@ -64,16 +64,24 @@ npm run admin:setup
 
 > 배포 사이트에서 게시하면 GitHub에 커밋이 생기므로, 그 뒤 내 Mac에서 작업할 때는 먼저 `git pull` 로 받아 오세요.
 
-Netlify → **Site configuration → Environment variables** 에 아래 값을 넣어 주세요.
-Scopes에 **Functions** 가 포함돼야 하고, 값을 바꾼 뒤에는 **다시 배포**해야 적용됩니다.
+Netlify → **Project configuration → Environment variables** 에 아래 값을 넣어 주세요.
+값을 바꾼 뒤에는 **Deploys → Trigger deploy** 로 다시 배포해야 적용됩니다.
 (`netlify.toml` 에 적은 환경변수는 함수에서 읽히지 않으니 꼭 Netlify 화면에서 넣어 주세요.)
+
+안전하게 넣는 법
+- **Deploy contexts는 Production만**: 저장소가 공개라서, 다른 사람이 보낸 PR의 미리보기 배포에는 비밀값이 가지 않게 합니다.
+- **Scopes는 Functions만** (요금제에 따라 이 선택지가 없을 수 있어요): 빌드 중에 실행되는 npm 패키지 코드가 비밀값을 읽지 못하게 합니다.
+- `ADMIN_EMAIL` 을 뺀 나머지는 **Contains secret values** 를 켜 주세요. 저장 뒤에는 값이 화면에 다시 보이지 않고,
+  코드나 빌드 결과에 그 값이 섞이면 Netlify가 배포를 멈춥니다. (한 번 켜면 끌 수 없어요)
+- `ADMIN_SESSION_SECRET` 은 내 Mac(`.env.local`)과 다른 값을 쓰면 더 안전합니다.
+  `openssl rand -base64 48 | tr -d '\n' | pbcopy` 로 새 값을 클립보드에 복사해 넣으세요.
 
 | 이름 | 값 |
 |---|---|
 | `ADMIN_EMAIL` | `npm run admin:setup` 이 마지막에 보여 주는 값 |
 | `ADMIN_PASSWORD_HASH` | 〃 |
 | `ADMIN_SESSION_SECRET` | 〃 |
-| `ANTHROPIC_API_KEY` | Claude Console에서 만든 API 키 |
+| `ANTHROPIC_API_KEY` | Claude Console에서 이 사이트 전용 워크스페이스에 만든 API 키 (아래 참고) |
 | `GITHUB_TOKEN` | 아래에서 만든 GitHub 토큰 |
 | `GITHUB_REPO` | (선택) 기본값 `johnhwang20221847/yeonseo-hub` |
 | `GITHUB_BRANCH` | (선택) 기본값 `main` |
@@ -81,7 +89,12 @@ Scopes에 **Functions** 가 포함돼야 하고, 값을 바꾼 뒤에는 **다�
 **GitHub 토큰 만들기**: GitHub → Settings → Developer settings → Personal access tokens →
 **Fine-grained tokens** → Generate new token →
 Repository access: *Only select repositories* 에서 `yeonseo-hub` 만 선택 →
-Permissions: **Contents: Read and write** → 생성. 만료일이 지나면 새로 만들어 바꿔 주세요.
+Expiration: 90일 → Permissions: **Contents: Read and write** → 생성. 만료되면 새로 만들어 바꿔 주세요.
+
+**Claude API 키 만들기**: Claude Console(platform.claude.com) → Settings → **Workspaces** → Create workspace (예: `yeonseo-hub`) →
+**Spend limits** 화면의 Workspace limits에서 이 워크스페이스의 월 한도(예: 10달러)를 정함 →
+**API keys** → Create key → Scope를 이 워크스페이스로 정하고 만료일을 골라 생성.
+키는 Netlify에만 넣고 메모·채팅·파일 등 다른 곳에는 저장하지 마세요.
 
 ---
 
@@ -144,3 +157,14 @@ AI는 Markdown을 가장 중요한 자료로 쓰고, 작업 페이지 내용과 
 - 로그인 쿠키는 HttpOnly · SameSite=Strict · (배포 시) Secure 로 설정되고, 다른 사이트에서 보낸 요청은 거절합니다.
 - 비밀번호가 틀리면 응답을 일부러 늦춰 무작위 대입을 어렵게 합니다. 비밀번호는 길고 다른 곳에서 쓰지 않는 것으로 정해 주세요.
 - 관리자 페이지는 검색엔진에 노출되지 않도록 `noindex` 처리돼 있습니다.
+- 관리자 API는 같은 IP에서 1분에 20번까지만 받습니다(Netlify 속도 제한). 넘으면 잠시 429로 막힙니다.
+- 관리자 페이지는 다른 사이트 안에 끼워 넣을 수 없고(클릭재킹 방지), 이 사이트·글꼴 CDN 밖의 스크립트와 외부 연결은 막힙니다(CSP).
+- AI가 읽는 작업 페이지 주소는 공개 인터넷 주소만 허용합니다(내 컴퓨터·내부망 주소 차단). Markdown은 10만 자까지 받습니다.
+- Claude API 키와 GitHub 토큰은 서버 함수 안에서만 쓰이고 브라우저로 보내지 않습니다.
+
+### 키가 새어 나갔다고 의심되면
+
+1. **Claude API 키**: Console → API keys에서 그 키를 Delete(급하면 Disable)하고, 새 키를 만들어 Netlify 값을 바꿉니다.
+2. **GitHub 토큰**: GitHub → Fine-grained tokens에서 Revoke하고 새로 만들어 바꿉니다. 저장소에 모르는 커밋이 없는지 확인하세요.
+3. **관리자 비밀번호·세션 비밀값**: `npm run admin:setup` 으로 바꾸고 Netlify 값도 바꿉니다. 기존 로그인은 모두 풀립니다.
+4. Netlify에서 **Trigger deploy** 로 다시 배포합니다. 이상한 배포가 있었다면 Deploys에서 이전 배포를 골라 **Publish deploy** 로 되돌립니다.

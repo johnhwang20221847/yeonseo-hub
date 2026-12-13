@@ -59,7 +59,7 @@ export async function handleAdminRequest(request, env = process.env) {
         const markdown = String(body.markdown || '').trim();
         if (markdown.length < 20) throw new HttpError(400, '서비스 소개 Markdown 내용을 넣어 주세요.');
         if (markdown.length > MAX_MARKDOWN_CHARS) {
-          throw new HttpError(413, `Markdown이 너무 길어요(${markdown.length.toLocaleString()}자). 20만 자 이하로 줄여 주세요.`);
+          throw new HttpError(413, `Markdown이 너무 길어요(${markdown.length.toLocaleString()}자). ${MAX_MARKDOWN_CHARS.toLocaleString()}자 이하로 줄여 주세요.`);
         }
         const url = parseHttpUrl(body.url).toString();
         const image = validateImage(body.image, { required: false });

@@ -16,6 +16,7 @@ async function request(path, { method = 'GET', body } = {}) {
   const data = await response.json().catch(() => null);
   if (!response.ok || !data) {
     let message = data?.error;
+    if (!message && response.status === 429) message = '요청이 너무 많아요. 1분쯤 기다린 뒤 다시 시도해 주세요.';
     if (!message && response.status === 404) message = '관리자 API를 찾을 수 없어요. npm run dev 또는 배포 사이트에서 열었는지 확인해 주세요.';
     if (!message && (response.status === 502 || response.status === 504)) message = '서버 응답 시간이 초과됐어요. 잠시 뒤 다시 시도해 주세요.';
     const error = new Error(message || `요청이 실패했어요 (${response.status}).`);

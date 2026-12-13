@@ -5,7 +5,7 @@ import { parseHttpUrl } from './page-fetch.js';
 
 export { BASE_CATEGORIES };
 
-export const MAX_MARKDOWN_CHARS = 200_000;
+export const MAX_MARKDOWN_CHARS = 100_000;
 const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
 const IMAGE_TYPES = {
   'image/webp': { ext: 'webp', check: (b) => b.subarray(0, 4).toString('latin1') === 'RIFF' && b.subarray(8, 12).toString('latin1') === 'WEBP' },
