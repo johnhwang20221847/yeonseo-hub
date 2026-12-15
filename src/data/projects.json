@@ -1,5 +1,26 @@
 [
   {
+    "id": "soom",
+    "title": "숨 인형 Breathing Doll",
+    "url": "https://soom.yeonseohwang.xyz/",
+    "thumbnail": "/images/projects/soom-hero.jpg",
+    "thumbBg": "#7284a3",
+    "fit": "cover",
+    "category": "Product Design",
+    "tags": [
+      "로봇 인형",
+      "심박 연동",
+      "애착 인형",
+      "부모와 아이",
+      "PPG 센서",
+      "아두이노",
+      "피지컬 컴퓨팅"
+    ],
+    "description": "몸은 멀어도 마음은 가까이 · Robot Doll",
+    "year": 2026,
+    "addedAt": "2026-12-15"
+  },
+  {
     "id": "masil",
     "title": "마실 MASIL",
     "url": "https://masil.yeonseohwang.xyz/",
