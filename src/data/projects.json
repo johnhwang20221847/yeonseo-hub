@@ -1,5 +1,26 @@
 [
   {
+    "id": "easysub",
+    "title": "이(耳)편한자막 Easy Subtitle",
+    "url": "https://easysub.kr/",
+    "thumbnail": "/images/projects/easysub-hero.webp",
+    "thumbBg": "#f3f4f6",
+    "fit": "cover",
+    "category": "UX/UI",
+    "tags": [
+      "크롬 확장 프로그램",
+      "Chrome Extension",
+      "유튜브 자막",
+      "쉬운 말",
+      "한국수어",
+      "농인",
+      "접근성"
+    ],
+    "description": "이해되는 자막으로 · Chrome Extension",
+    "year": 2026,
+    "addedAt": "2026-12-17"
+  },
+  {
     "id": "soom",
     "title": "숨 인형 Breathing Doll",
     "url": "https://soom.yeonseohwang.xyz/",
